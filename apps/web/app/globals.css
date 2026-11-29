@@ -2386,3 +2386,163 @@ dd {
     grid-column: 1 / -1;
   }
 }
+
+
+/* Case-study brand integration --------------------------------------------- */
+.case-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.case-hero > :not(.case-hero-watermark) {
+  position: relative;
+  z-index: 2;
+}
+
+.case-hero-watermark {
+  position: absolute;
+  z-index: 0;
+  top: clamp(3rem, 8vw, 7rem);
+  right: var(--page);
+  width: clamp(15rem, 31vw, 34rem);
+  height: auto;
+  color: rgb(18 18 17 / 3.8%);
+  pointer-events: none;
+}
+
+.case-hero-watermark .brand-mark-signal {
+  fill: rgb(254 92 4 / 5.5%);
+}
+
+.case-brand-rail {
+  grid-column: 10 / -1;
+  display: flex;
+  gap: 1.25rem;
+  justify-self: end;
+  align-items: center;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.case-brand-rail::before {
+  width: 2.25rem;
+  height: 2px;
+  background: var(--signal);
+  content: "";
+  transform: rotate(-45deg);
+}
+
+.case-hero > .mono-label {
+  grid-column: 4 / span 4;
+}
+
+.case-hero h1 {
+  position: relative;
+}
+
+.case-hero h1::after {
+  display: block;
+  width: clamp(4rem, 8vw, 8rem);
+  height: 3px;
+  margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
+  background: var(--signal);
+  content: "";
+}
+
+.case-meta {
+  position: relative;
+}
+
+.case-meta::before {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: min(9rem, 18%);
+  height: 2px;
+  background: var(--signal);
+  content: "";
+}
+
+.case-visual {
+  position: relative;
+}
+
+.case-visual::before {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: var(--page);
+  width: clamp(4rem, 10vw, 10rem);
+  height: 3px;
+  background: var(--signal);
+  content: "";
+  pointer-events: none;
+}
+
+.case-section-heading > .mono-label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  color: var(--muted);
+}
+
+.case-section-heading > .mono-label::before {
+  width: 1.2rem;
+  height: 2px;
+  flex: 0 0 auto;
+  background: var(--signal);
+  content: "";
+  transform: rotate(-45deg);
+}
+
+.case-end {
+  position: relative;
+}
+
+.case-end::before {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 4rem;
+  height: 2px;
+  background: var(--signal);
+  content: "";
+}
+
+@media (max-width: 700px) {
+  .case-hero-watermark {
+    top: 5.5rem;
+    right: -2.5rem;
+    width: 66vw;
+    color: rgb(18 18 17 / 3.2%);
+  }
+
+  .case-brand-rail {
+    grid-column: 3 / -1;
+    justify-self: end;
+    font-size: 0.48rem;
+  }
+
+  .case-brand-rail span:first-child,
+  .case-brand-rail::before {
+    display: none;
+  }
+
+  .case-hero > .mono-label {
+    grid-column: 3 / -1;
+    text-align: right;
+  }
+
+  .case-hero h1::after {
+    height: 2px;
+  }
+
+  .case-visual::before {
+    left: var(--page);
+    height: 2px;
+  }
+}
