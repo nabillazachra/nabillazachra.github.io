@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BrandMark } from "@/components/brand-mark";
 import { EditorialSections } from "@/components/editorial-sections";
 import { ExternalLink } from "@/components/external-link";
 import { ProjectArtwork } from "@/components/project-artwork";
@@ -84,10 +85,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <main className="case-main" id="main-content">
       <article>
         <header className="case-hero shell">
+          <BrandMark className="case-hero-watermark" decorative />
           <Link className="back-link" href="/#work">
             ← All work
           </Link>
           <p className="mono-label">{project.projectType}</p>
+          <div className="case-brand-rail" aria-hidden="true">
+            <span>NZ / Selected case</span>
+            <span>{project.year}</span>
+          </div>
           <h1>{project.title}</h1>
           <p className="case-summary">{project.shortSummary}</p>
           <p className="case-status">{project.statusNote}</p>
