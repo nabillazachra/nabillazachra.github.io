@@ -9,7 +9,6 @@ export function SiteHeader() {
         <BrandMark className="brand-home-mark" decorative />
         <span className="brand-home-copy">
           <strong>Nabilla Zachra</strong>
-          <small>NZ / Identity System</small>
         </span>
       </Link>
       <p className="header-role">Technical Consultant × Product Designer</p>
