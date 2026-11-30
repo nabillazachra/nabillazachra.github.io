@@ -1,5 +1,14 @@
 import { fallbackHomeContent, projects } from "./fallback";
 import type { HomeContent, Project } from "./types";
+import { trackoneProject } from "./trackone-project";
+
+const preferredOrder = ["trackone-fleet-management", "workhub-attendance", "ferizy-usability-testing", "jago-last-wish", "onstreet-parking"];
+function withTrackOne(items: Project[]): Project[] {
+  const others = items.filter(p => p.slug !== trackoneProject.slug);
+  const rank = (slug: string) => { const index = preferredOrder.indexOf(slug); return index < 0 ? preferredOrder.length : index; };
+  return [trackoneProject, ...others.sort((a,b) => rank(a.slug)-rank(b.slug))];
+}
+function trackoneHome(content: HomeContent): HomeContent { return {...content, projects: withTrackOne(content.projects)}; }
 import { getSanityClient } from "../sanity/client";
 import {
   homeQuery,
@@ -10,13 +19,13 @@ import {
 export async function getHomeContent(): Promise<HomeContent> {
   const client = getSanityClient(false);
 
-  if (!client) return fallbackHomeContent;
+  if (!client) return trackoneHome(fallbackHomeContent);
 
   try {
     const result = await client.fetch<HomeContent>(homeQuery);
 
     return {
-      projects: result.projects?.length ? result.projects : projects,
+      projects: withTrackOne(result.projects?.length ? result.projects : projects),
       experiences: result.experiences?.length
         ? result.experiences
         : fallbackHomeContent.experiences,
@@ -31,11 +40,12 @@ export async function getHomeContent(): Promise<HomeContent> {
       "Sanity homepage query failed; using verified fallback content.",
       error,
     );
-    return fallbackHomeContent;
+    return trackoneHome(fallbackHomeContent);
   }
 }
 
 export async function getProject(slug: string): Promise<Project | null> {
+  if (slug === trackoneProject.slug) return trackoneProject;
   const client = getSanityClient(false);
 
   if (!client) return projects.find((project) => project.slug === slug) ?? null;
@@ -50,12 +60,12 @@ export async function getProject(slug: string): Promise<Project | null> {
 
 export async function getProjectSlugs(): Promise<string[]> {
   const client = getSanityClient(false);
-  if (!client) return projects.map((project) => project.slug);
+  if (!client) return withTrackOne(projects).map((project) => project.slug);
 
   try {
     const slugs = await client.fetch<string[]>(projectSlugsQuery);
-    return slugs.length ? slugs : projects.map((project) => project.slug);
+    return [...new Set([trackoneProject.slug, ...(slugs.length ? slugs : projects.map((project) => project.slug))])];
   } catch {
-    return projects.map((project) => project.slug);
+    return withTrackOne(projects).map((project) => project.slug);
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { TrackOneCase } from "@/components/trackone-case";
 import { BrandMark } from "@/components/brand-mark";
 import { EditorialSections } from "@/components/editorial-sections";
 import { ExternalLink } from "@/components/external-link";
@@ -73,6 +74,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) notFound();
+  if (project.slug === "trackone-fleet-management") return <TrackOneCase />;
 
   const hasEditorialStory = Boolean(
     project.sections?.some((section) => section.blocks?.length),
