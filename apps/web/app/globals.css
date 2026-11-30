@@ -2546,3 +2546,8 @@ dd {
     height: 2px;
   }
 }
+
+/* TrackOne uses a complete editorial cover instead of a cropped interface. */
+.project-artwork.has-image.trackone-cover{background:#202723}
+.project-artwork.has-image.trackone-cover img{object-fit:contain;transform:none}
+.project-artwork.has-image.trackone-cover:hover img{transform:none}

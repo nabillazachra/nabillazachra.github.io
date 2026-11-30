@@ -17,7 +17,7 @@ export function ProjectArtwork({
 }: ProjectArtworkProps) {
   if (image?.url) {
     return (
-      <figure className="project-artwork has-image">
+      <figure className={`project-artwork has-image${image.url.endsWith("/trackone/cover.webp") ? " trackone-cover" : ""}`}>
         <Image
           alt={image.alt || `${project.title} project image`}
           fill
