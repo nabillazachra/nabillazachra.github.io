@@ -1,6 +1,7 @@
 import { fallbackHomeContent, projects } from "./fallback";
 import type { HomeContent, Project } from "./types";
 import { trackoneProject } from "./trackone-project";
+import { nucleusProject } from "./nucleus-project";
 
 const preferredOrder = ["trackone-fleet-management", "workhub-attendance", "ferizy-usability-testing", "jago-last-wish", "onstreet-parking"];
 function withTrackOne(items: Project[]): Project[] {
@@ -46,6 +47,7 @@ export async function getHomeContent(): Promise<HomeContent> {
 
 export async function getProject(slug: string): Promise<Project | null> {
   if (slug === trackoneProject.slug) return trackoneProject;
+  if (slug === nucleusProject.slug) return nucleusProject;
   const client = getSanityClient(false);
 
   if (!client) return projects.find((project) => project.slug === slug) ?? null;
@@ -60,12 +62,12 @@ export async function getProject(slug: string): Promise<Project | null> {
 
 export async function getProjectSlugs(): Promise<string[]> {
   const client = getSanityClient(false);
-  if (!client) return withTrackOne(projects).map((project) => project.slug);
+  if (!client) return [...new Set([...withTrackOne(projects).map((project) => project.slug), nucleusProject.slug])];
 
   try {
     const slugs = await client.fetch<string[]>(projectSlugsQuery);
-    return [...new Set([trackoneProject.slug, ...(slugs.length ? slugs : projects.map((project) => project.slug))])];
+    return [...new Set([trackoneProject.slug, nucleusProject.slug, ...(slugs.length ? slugs : projects.map((project) => project.slug))])];
   } catch {
-    return withTrackOne(projects).map((project) => project.slug);
+    return [...new Set([...withTrackOne(projects).map((project) => project.slug), nucleusProject.slug])];
   }
 }
