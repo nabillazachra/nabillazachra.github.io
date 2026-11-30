@@ -2547,7 +2547,8 @@ dd {
   }
 }
 
-/* TrackOne uses a complete editorial cover instead of a cropped interface. */
-.project-artwork.has-image.trackone-cover{background:#202723}
+/* Locked TrackOne thumbnail: preserve its approved composition and native aspect ratio. */
+.project-artwork.has-image.trackone-cover{background:#f6f3ec;aspect-ratio:1406 / 1056;min-height:0}
 .project-artwork.has-image.trackone-cover img{object-fit:contain;transform:none}
 .project-artwork.has-image.trackone-cover:hover img{transform:none}
+.project-artwork-link:has(> .trackone-cover)::after{display:none}

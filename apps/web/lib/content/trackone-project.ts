@@ -9,5 +9,6 @@ export const trackoneProject: Project = {
   projectType: "Enterprise product design case", featured: true, homepageOrder: 0,
   shortSummary: "A connected fleet management experience linking devices, vehicles, drivers, routes and operational visibility.",
   statusNote: "47 interface designs · 19 submodules", visualTone: "orange",
-  heroImage: {url:"/images/trackone/cover.webp",alt:"TrackOne product showcase with the complete live tracking workspace"},
+  // Approved thumbnail: keep the editorial composition locked; full interface evidence is separate.
+  heroImage: {url:"/images/trackone/approved-cover.svg",alt:"TrackOne product showcase — overlapping Route Planning and API Method Registry interfaces"},
 };
