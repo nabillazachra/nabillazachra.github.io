@@ -7,6 +7,8 @@ import { ProjectArtwork } from "@/components/project-artwork";
 import { ProjectList } from "@/components/project-list";
 import { RichText } from "@/components/rich-text";
 import { getHomeContent } from "@/lib/content/get-content";
+import { nucleusProject } from "@/lib/content/nucleus-project";
+import nucleusStyles from "./nucleus-home.module.css";
 import { ABOUT_PORTRAIT_DATA } from "@/lib/about-portrait-data";
 import aboutStyles from "./about-section.module.css";
 import { ImpactStrip, PrivateWork, TeachingStrip, WorkMethod } from "@/components/portfolio-positioning";
@@ -31,7 +33,7 @@ function getExperiencePhase(role: string) {
 }
 
 export default async function HomePage() {
-  const { projects, experiences, playground, about, settings } =
+  const { projects, experiences, about, settings } =
     await getHomeContent();
   const selected = projects.filter((project) => project.featured);
   const other = projects.filter((project) => !project.featured);
@@ -289,32 +291,24 @@ export default async function HomePage() {
 
       <TeachingStrip />
 
-      <section
-        className="section shell playground"
-        aria-labelledby="playground-title"
-      >
+      <section className="section shell" id="nucleus-design" aria-labelledby="nucleus-title">
         <header className="section-heading compact-heading">
           <p className="section-index">07</p>
-          <h2 id="playground-title">Playground</h2>
-          <p>Early experiments, studies, and evidence of learning in public.</p>
+          <h2 id="nucleus-title">Nucleus Design</h2>
+          <p>Internal design system / Nutech Integrasi R&amp;D.</p>
         </header>
-        {playground.map((item) => (
-          <article className="playground-row" key={item.slug}>
-            <p className="mono-label">{item.year}</p>
-            <h3>{item.title}</h3>
-            <div>
-              <p>{item.summary}</p>
-              {item.note ? <p className="status-note">{item.note}</p> : null}
-            </div>
-            {item.externalLink?.url ? (
-              <ExternalLink className="text-link" href={item.externalLink.url}>
-                View experiment ↗
-              </ExternalLink>
-            ) : (
-              <span className="mono-label">Archive entry</span>
-            )}
-          </article>
-        ))}
+        <article className={nucleusStyles.card}>
+          <div className={nucleusStyles.copy}>
+            <p className="mono-label">Enterprise design system / 2025</p>
+            <h3><Link href="/work/nucleus-design">One foundation. <em>Multiple products.</em></Link></h3>
+            <p>{nucleusProject.shortSummary}</p>
+            <p className="status-note">{nucleusProject.statusNote}</p>
+            <Link className="text-link" href="/work/nucleus-design">Explore the design system <span aria-hidden="true">↗</span></Link>
+          </div>
+          <Link className={nucleusStyles.artwork} href="/work/nucleus-design" aria-label="Explore Nucleus Design case study">
+            <Image src="/images/nucleus/portfolio-cover.webp" alt="Nucleus Design editorial showcase of color systems and typography" width={1484} height={1114} sizes="(max-width: 760px) 100vw, 55vw" />
+          </Link>
+        </article>
       </section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">
