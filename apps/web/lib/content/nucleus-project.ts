@@ -14,6 +14,7 @@ export const nucleusProject: Project = {
   shortSummary: "A shared visual and interaction foundation for PT Nutech Integrasi’s Research & Development division, unifying identity, foundations and reusable interface patterns.",
   statusNote: "22 documentation boards · 2025 development",
   visualTone: "ink",
+  externalLinks: [{ _key: "nucleus-live", label: "Explore the design system", url: "https://nabillazachra.github.io/nucleus-design/" }],
   heroImage: {
     url: "/images/nucleus/portfolio-cover.webp",
     alt: "Nucleus design system portfolio showcase — Color Systems and Typography",
