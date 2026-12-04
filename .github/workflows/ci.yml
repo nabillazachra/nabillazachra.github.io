@@ -7,7 +7,7 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SANITY_STUDIO_PROJECT_ID: ci000001
       SANITY_STUDIO_DATASET: production
@@ -21,3 +21,22 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Browser regression QA
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-browser" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/portfolio-browser/node_modules/.bin/playwright" install --with-deps chromium
+          cp scripts/portfolio-browser-qa.cjs "$RUNNER_TEMP/portfolio-browser/qa.cjs"
+          npm run start --workspace=@nabilla/web -- --hostname 127.0.0.1 > "$RUNNER_TEMP/portfolio-server.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:3000/ > /dev/null
+          QA_OUTPUT="$GITHUB_WORKSPACE/qa-output" node "$RUNNER_TEMP/portfolio-browser/qa.cjs"
+      - name: Upload browser QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-qa
+          path: qa-output/
+          if-no-files-found: ignore

@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ComponentLab, PortfolioSearch, SkillMap } from "@/components/portfolio-lab";
+import { getHomeContent } from "@/lib/content/get-content";
+import styles from "./lab.module.css";
+
+export const metadata: Metadata = {
+  title: "The Lab",
+  description: "Interactive interface experiments, systems thinking, and portfolio notes.",
+};
+
+export default async function LabPage() {
+  const { projects, experiences, playground, settings } = await getHomeContent();
+  const evidence = projects.map(item => ({ title: item.title, summary: item.shortSummary, href: `/work/${item.slug}`, keywords: [item.role, item.domain, ...item.discipline].join(" ") }));
+  return (
+    <main id="main-content" className={`shell ${styles.page}`}>
+      <header className={styles.hero}>
+        <p className="mono-label">NZ / Research & development</p>
+        <h1>The <em>Lab.</em></h1>
+        <p>Small, working experiments at the intersection of systems, product design and interface engineering.</p>
+        <nav aria-label="Lab sections" className={styles.index}>
+          <a href="#components">01 / Components</a>
+          <a href="#skills">02 / Systems map</a>
+          <a href="#archive">03 / Archive</a>
+          <a href="#recruiter">04 / Recruiter brief</a>
+          <a href="#evidence">05 / Portfolio search</a>
+          <a href="#colophon">06 / Colophon</a>
+        </nav>
+      </header>
+      <section className={styles.section} id="components">
+        <p className="mono-label">01 / Interface experiment</p>
+        <h2>Make a component yours.</h2>
+        <p>Explore how a small set of design decisions changes a working control. This independent demo is not the official Nucleus component library.</p>
+        <ComponentLab />
+        <Link className="text-link" href="/work/nucleus-design">Explore Nucleus ↗</Link>
+      </section>
+      <section className={styles.section} id="skills">
+        <p className="mono-label">02 / Connected disciplines</p>
+        <h2>How the work connects.</h2>
+        <SkillMap />
+      </section>
+      <section className={styles.section} id="archive">
+        <p className="mono-label">03 / Design archive</p>
+        <h2>Studies & explorations.</h2>
+        <div className={styles.list}>
+          {playground.map((item) => (
+            <article key={item.slug}>
+              <p className="mono-label">{item.medium} / {item.year}</p>
+              <h3>{item.title}</h3><p>{item.summary}</p>
+              {item.note && <p>{item.note}</p>}
+              {item.externalLink && /^https?:\/\//i.test(item.externalLink.url) && <a className="text-link" href={item.externalLink.url} target="_blank" rel="noopener noreferrer">{item.externalLink.label} ↗</a>}
+            </article>
+          ))}
+          {!playground.length && <p>Browse the selected work for published studies.</p>}
+        </div>
+        <Link className="text-link" href="/#work">Selected work ↗</Link>
+      </section>
+      <section className={styles.section} id="recruiter">
+        <p className="mono-label">04 / Recruiter brief</p>
+        <h2>Experience at a glance.</h2>
+        <p>Technical consultant × product designer. Business requirements, system analysis, user experience and technical feasibility.</p>
+        <div className={styles.list}>
+          {experiences.map((item) => <article key={`${item.organisation}-${item.period}-${item.role}`}><p className="mono-label">{item.period}</p><h3>{item.role}</h3><p>{item.organisation}</p>{item.summary && <p>{item.summary}</p>}</article>)}
+        </div>
+        <h3>Selected evidence</h3>
+        <ul className={styles.links}>{projects.filter(item => item.featured).map(item => <li key={item.slug}><Link href={`/work/${item.slug}`}>{item.title} ↗</Link></li>)}</ul>
+        {settings.email && <a className="text-link" href={`mailto:${settings.email}`}>Contact by email ↗</a>}
+      </section>
+      <section className={styles.section} id="evidence">
+        <p className="mono-label">05 / Find the evidence</p>
+        <h2>Explore the portfolio.</h2>
+        <p>Search published case descriptions and disciplines. This is a local keyword search, not a generative AI assistant.</p>
+        <PortfolioSearch entries={evidence} />
+      </section>
+      <section className={styles.section} id="colophon">
+        <p className="mono-label">06 / About this website</p>
+        <h2>Built with intent.</h2>
+        <div className={styles.list}>
+          <article><h3>Design</h3><p>Editorial typography, an asymmetric grid, warm ivory and signal orange. Clear hierarchy over visual noise.</p></article>
+          <article><h3>Engineering</h3><p>Next.js, React, TypeScript, plain CSS and a separate Sanity content studio.</p></article>
+          <article><h3>Release notes</h3><p>The Lab introduces a component experiment, a capability map, an archive, a recruiter brief, evidence search and keyboard-accessible navigation. Published case studies remain separate.</p></article>
+        </div>
+        <Link className="text-link" href="/">Return to portfolio ←</Link>
+      </section>
+    </main>
+  );
+}

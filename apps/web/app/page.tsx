@@ -303,7 +303,9 @@ export default async function HomePage() {
             <h3><Link href="/work/nucleus-design">One foundation. <em>Multiple products.</em></Link></h3>
             <p>{nucleusProject.shortSummary}</p>
             <p className="status-note">{nucleusProject.statusNote}</p>
-            <Link className="text-link" href="/work/nucleus-design">Explore the design system <span aria-hidden="true">↗</span></Link>
+            <Link className="text-link" href="/work/nucleus-design">Read the case study <span aria-hidden="true">↗</span></Link>
+            <br />
+            <ExternalLink className="text-link" href="https://nabillazachra.github.io/nucleus-design/">Explore the design system <span aria-hidden="true">↗</span></ExternalLink>
           </div>
           <Link className={nucleusStyles.artwork} href="/work/nucleus-design" aria-label="Explore Nucleus Design case study">
             <Image src="/images/nucleus/portfolio-cover.webp" alt="Nucleus Design editorial showcase of color systems and typography" width={1484} height={1114} sizes="(max-width: 760px) 100vw, 55vw" />

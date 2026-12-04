@@ -2552,3 +2552,8 @@ dd {
 .project-artwork.has-image.trackone-cover img{object-fit:contain;transform:none}
 .project-artwork.has-image.trackone-cover:hover img{transform:none}
 .project-artwork-link:has(> .trackone-cover)::after{display:none}
+
+/* Portfolio utility navigation: no floating controls. */
+.site-header nav { align-items:center; gap:clamp(.5rem, 1.4vw, 1.4rem); flex-wrap:wrap; }
+@media (min-width:701px) { .site-header nav { grid-column:8 / -1; } .header-role { grid-column:4 / span 3; white-space:normal; } }
+@media (max-width:700px) { .site-header { grid-template-columns:auto minmax(0,1fr); gap:.6rem; } .site-header nav { grid-column:2; justify-content:flex-end; font-size:.75rem; } }
