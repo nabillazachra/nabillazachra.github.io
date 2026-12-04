@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { BrandMark } from "./brand-mark";
+import { CommandPalette } from "./command-palette";
 
 export function SiteHeader() {
   return (
@@ -16,6 +17,8 @@ export function SiteHeader() {
         <Link href="/#work">Work</Link>
         <Link href="/#about">About</Link>
         <Link href="/#contact">Contact</Link>
+        <Link href="/lab">Lab</Link>
+        <CommandPalette />
       </nav>
     </header>
   );
