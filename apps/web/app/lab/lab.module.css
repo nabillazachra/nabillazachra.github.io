@@ -96,4 +96,4 @@
 @media(max-width:1100px){.experiment{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr)}.codePanel{grid-column:1/-1;border-top:1px solid var(--nd-studio-border)}.stage{border-right:0}}
 @media(max-width:767px){.page{padding-block:var(--nd-space-8)}.hero,.experiment,.map,.list{grid-template-columns:minmax(0,1fr)}.heroVisual{min-height:250px}.stage{border-inline:0;border-top:1px solid var(--nd-studio-border)}.nodes{border-right:0;border-bottom:1px solid var(--nd-border)}.index a{flex:1 1 auto;justify-content:center}.controls,.stage,.codePanel{padding:var(--nd-space-3)}}
 @media(prefers-reduced-motion:reduce){.demo{transition:none}}
-@media print{.page .hero nav,.page .heroVisual,.page .heroActions,.page #components,.page #skills,.page #archive,.page #evidence,.page #colophon{display:none}}
+@media print{.page .hero nav,.page .heroVisual,.page .heroActions,.page :global(#components),.page :global(#skills),.page :global(#archive),.page :global(#evidence),.page :global(#colophon){display:none}}
