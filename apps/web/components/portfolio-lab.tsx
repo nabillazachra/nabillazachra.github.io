@@ -1,36 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import styles from "@/app/lab/lab.module.css";
 
-const colors = [
-  { label: "Ink", value: "#121211" },
-  { label: "Orange", value: "#ad3800" },
-  { label: "Blue", value: "#174c91" },
-  { label: "Green", value: "#175c43" },
+const palettes = [
+  { label:"Nucleus", brand:"#EF4824", action:"#B83B24", hover:"#96321F", soft:"#FCEEE9", ink:"#8F2B16" },
+  { label:"Ocean", brand:"#3868D5", action:"#2354B8", hover:"#173C8D", soft:"#E5EDFF", ink:"#173C8D" },
+  { label:"Forest", brand:"#32885B", action:"#206344", hover:"#164B31", soft:"#E2F3E9", ink:"#164B31" },
 ];
+const radii = [0,2,4,6,8,12,16,24];
+const spaces = [8,12,16,20,24];
+const defaults = { palette:0, radius:8, spacing:16, elevation:2, mode:"light" as "light" | "dark" };
 
 export function ComponentLab() {
-  const [color, setColor] = useState(colors[0].value);
-  const [radius, setRadius] = useState(8);
-  const [size, setSize] = useState(16);
-  const [elevation, setElevation] = useState(false);
-  const [count, setCount] = useState(0);
+  const [state,setState] = useState(defaults);
+  const [saved,setSaved] = useState(defaults);
+  const [enabled,setEnabled] = useState(true);
+  const [savedEnabled,setSavedEnabled] = useState(true);
+  const [feedback,setFeedback] = useState("");
+  const [copied,setCopied] = useState("");
+  const p=palettes[state.palette];
+  const dark=state.mode==="dark";
+  const shadow=state.elevation===0?"none":dark?["","0 1px 0 rgb(0 0 0 / 35%)","0 1px 1px rgb(0 0 0 / 35%),0 0 1px rgb(0 0 0 / 55%)","0 2px 10px rgb(0 0 0 / 40%),0 0 2px rgb(0 0 0 / 50%)","0 4px 20px rgb(0 0 0 / 45%),0 0 3px rgb(0 0 0 / 40%)","0 8px 40px rgb(0 0 0 / 55%),0 0 4px rgb(0 0 0 / 40%)"][state.elevation]:["","0 1px 0 rgba(0,0,0,.05)","0 1px 1px rgba(0,0,0,.05),0 0 1px rgba(0,0,0,.25)","0 2px 10px rgba(0,0,0,.1),0 0 2px rgba(0,0,0,.2)","0 4px 20px rgba(0,0,0,.15),0 0 3px rgba(0,0,0,.1)","0 8px 40px rgba(0,0,0,.2),0 0 4px rgba(0,0,0,.1)"][state.elevation];
+  const css = [":root {", "  /* Primitive */", "  --brand-500: "+p.brand+";", "  --radius: "+state.radius+"px;", "  --space: "+state.spacing+"px;", "  /* Semantic */", "  --action: "+p.action+";", "  --surface: "+(dark?"#1B2027":"#FFFFFF")+";", "  --text: "+(dark?"#F1F3F5":"#20242D")+";", "  --elevation: "+shadow+";", "}", "", "/* Component */", ".card {", "  padding: var(--space);", "  border-radius: var(--radius);", "  background: var(--surface);", "  box-shadow: var(--elevation);", "}"].join("\n");
+  const preview = {"--preview-action":p.action,"--preview-hover":p.hover,"--preview-soft":dark?"#392923":p.soft,"--preview-ink":dark?"#FFAA92":p.ink,"--preview-radius":state.radius+"px","--preview-space":state.spacing+"px","--preview-shadow":shadow} as CSSProperties;
+  function update<K extends keyof typeof defaults>(key:K,value:(typeof defaults)[K]) { setState(current=>({...current,[key]:value}));setCopied("");setFeedback(""); }
+  async function copy(){try { await navigator.clipboard.writeText(css);setCopied("Copied CSS."); } catch {setCopied("Copy manually from the code panel.");}}
   return (
     <div className={styles.experiment}>
       <div className={styles.controls}>
-        <label>Color<select value={color} onChange={(event) => setColor(event.target.value)}>{colors.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
-        <label>Radius: {radius}px<input type="range" min={0} max={32} value={radius} onChange={event => setRadius(Number(event.target.value))} /></label>
-        <label>Text: {size}px<input type="range" min={14} max={22} value={size} onChange={event => setSize(Number(event.target.value))} /></label>
-        <label className={styles.toggle}><input type="checkbox" checked={elevation} onChange={event => setElevation(event.target.checked)} /> Elevation</label>
-        <button className={styles.reset} type="button" onClick={() => { setColor(colors[0].value); setRadius(8); setSize(16); setElevation(false); setCount(0); }}>Reset controls</button>
+        <div className={styles.panelHeading}>Control panel <span>01</span></div>
+        <fieldset><legend>Brand theme</legend><div className={styles.palette}>{palettes.map((item,i)=><button key={item.label} type="button" aria-pressed={state.palette===i} onClick={()=>update("palette",i)}><i style={{background:item.action}}/>{item.label}</button>)}</div></fieldset>
+        <label>Corner radius <output>{state.radius}px</output><select value={state.radius} onChange={e=>update("radius",Number(e.target.value))}>{radii.map(value=><option key={value} value={value}>{value}px</option>)}</select></label>
+        <label>Spacing scale <output>{state.spacing}px</output><select value={state.spacing} onChange={e=>update("spacing",Number(e.target.value))}>{spaces.map(value=><option key={value} value={value}>{value}px</option>)}</select></label>
+        <label>Elevation <output>Level {state.elevation}</output><select value={state.elevation} onChange={e=>update("elevation",Number(e.target.value))}>{[0,1,2,3,4,5].map(value=><option key={value} value={value}>{value===0?"None":"Level "+value}</option>)}</select></label>
+        <fieldset><legend>Surface mode</legend><div className={styles.segment}>{(["light","dark"] as const).map(mode=><button type="button" key={mode} aria-pressed={state.mode===mode} onClick={()=>update("mode",mode)}>{mode==="light"?"Light":"Dark"}</button>)}</div></fieldset>
+        <button className={styles.reset} type="button" onClick={()=>{setState(defaults);setSaved(defaults);setEnabled(true);setSavedEnabled(true);setFeedback("Tokens reset.");setCopied("");}}>Reset tokens ↺</button>
       </div>
-      <div className={styles.stage}>
-        <p className="mono-label">Live preview / Button</p>
-        <button className={styles.demo} type="button" style={{ backgroundColor: color, borderRadius: radius, fontSize: size, boxShadow: elevation ? "0 8px 18px #12121130" : "none" }} onClick={() => setCount(value => value + 1)}>Try the interaction <span aria-hidden="true">↗</span></button>
-        <p aria-live="polite">Activated {count} {count === 1 ? "time" : "times"}</p>
-        <code className={styles.token}>radius: {radius}px; font-size: {size}px; background: {color};</code>
+      <div className={styles.stage} data-preview-theme={state.mode} style={preview}>
+        <div className={styles.panelHeading}>Live components <span>02 / Preview</span></div>
+        <div className={styles.specimen}>
+          <div className={styles.specimenHead}><div><small>PROJECT / SYSTEM</small><h3>Design foundations</h3></div><span className={styles.status}>● Active</span></div>
+          <p>One set of tokens, multiple interface patterns.</p>
+          <label className={styles.progressLabel} htmlFor="lab-progress">Completion <strong>68%</strong></label>
+          <progress id="lab-progress" value={68} max={100}/>
+          <label className={styles.toggle}><input type="checkbox" checked={enabled} onChange={e=>{setEnabled(e.target.checked);setFeedback("");}}/> Include token sync preference</label>
+          <div className={styles.specimenActions}><button className={styles.demo} type="button" onClick={()=>{setSaved({...state});setSavedEnabled(enabled);setFeedback("Demo preferences saved.");}}>Save changes</button><button className={styles.previewSecondary} type="button" onClick={()=>{setState({...saved});setEnabled(savedEnabled);setFeedback("Restored last saved preferences.");setCopied("");}}>Cancel</button></div>
+          <p className={styles.feedback} role="status">{feedback}</p>
+        </div>
+        <div className={styles.samples}><div><small>BADGE</small><span className={styles.status}>● In progress</span></div><div><small>AVATAR</small><span className={styles.avatar}>ND</span></div><div><small>INPUT</small><input aria-label="Example project name" placeholder="Project name"/></div></div>
+      </div>
+      <div className={styles.codePanel}>
+        <div className={styles.panelHeading}>Generated CSS <span>03</span></div>
+        <pre tabIndex={0}>{css}</pre>
+        <button className={styles.reset} type="button" onClick={copy}>Copy CSS ↗</button>
+        <p role="status">{copied}</p>
       </div>
     </div>
   );

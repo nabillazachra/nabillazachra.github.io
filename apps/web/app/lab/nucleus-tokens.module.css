@@ -1,0 +1,24 @@
+/* Scoped adaptation of Nucleus Design tokens.css @ 99d8f318953d3ea59fe01e2c60af31e619d1b6d6.
+   Namespaced to avoid changing the portfolio's editorial theme. */
+.scope {
+  --nd-brand:#EF4824; --nd-action:#B83B24; --nd-action-hover:#96321F;
+  --nd-canvas:#FAFAF9; --nd-surface:#FFFFFF; --nd-muted-surface:#F2F4F5;
+  --nd-text:#20242D; --nd-muted:#525965; --nd-border:#D9DDE1;
+  --nd-focus:#B83B24; --nd-soft:#FCEEE9;
+  --nd-studio:#171B22; --nd-panel:#20252D; --nd-studio-border:#424B59;
+  --nd-studio-text:#F1F3F5; --nd-studio-muted:#D4DAE2; --nd-studio-accent:#FFAA92;
+  --nd-success:#167044; --nd-success-bg:#e7f8ed;
+  --nd-space-1:.25rem; --nd-space-2:.5rem; --nd-space-3:.75rem;
+  --nd-space-4:1rem; --nd-space-5:1.25rem; --nd-space-6:1.5rem;
+  --nd-space-8:2rem; --nd-space-12:3rem; --nd-space-16:4rem;
+  --nd-radius-0:0; --nd-radius-2:2px; --nd-radius-3:4px; --nd-radius-4:6px;
+  --nd-radius-5:8px; --nd-radius-6:12px; --nd-radius-7:16px; --nd-radius-8:24px;
+  --nd-radius-9:9999px;
+  --nd-elevation-1:0 1px 0 rgba(0,0,0,.05);
+  --nd-elevation-2:0 1px 1px rgba(0,0,0,.05),0 0 1px rgba(0,0,0,.25);
+  --nd-elevation-3:0 2px 10px rgba(0,0,0,.1),0 0 2px rgba(0,0,0,.2);
+  --nd-elevation-4:0 4px 20px rgba(0,0,0,.15),0 0 3px rgba(0,0,0,.1);
+  --nd-elevation-5:0 8px 40px rgba(0,0,0,.2),0 0 4px rgba(0,0,0,.1);
+  --nd-gutter:clamp(12px,3vw,40px); --nd-gap:clamp(12px,2vw,24px);
+  --nd-content:90rem; --nd-font:"DM Sans",system-ui,sans-serif;
+}
