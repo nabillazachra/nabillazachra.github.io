@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import tokens from "./nucleus-tokens.module.css";
 import { ComponentLab, PortfolioSearch, SkillMap } from "@/components/portfolio-lab";
 import { getHomeContent } from "@/lib/content/get-content";
 import styles from "./lab.module.css";
@@ -13,11 +15,9 @@ export default async function LabPage() {
   const { projects, experiences, playground, settings } = await getHomeContent();
   const evidence = projects.map(item => ({ title: item.title, summary: item.shortSummary, href: `/work/${item.slug}`, keywords: [item.role, item.domain, ...item.discipline].join(" ") }));
   return (
-    <main id="main-content" className={`shell ${styles.page}`}>
+    <main id="main-content" className={`${tokens.scope} ${styles.page}`}>
       <header className={styles.hero}>
-        <p className="mono-label">NZ / Research & development</p>
-        <h1>The <em>Lab.</em></h1>
-        <p>Small, working experiments at the intersection of systems, product design and interface engineering.</p>
+        <div className={styles.heroCopy}><p className={styles.eyebrow}><span /> NZ / Interface engineering</p><h1>The Lab<span>.</span></h1><p>Explore how design decisions become working interfaces. A portfolio workspace grounded in Nucleus Design foundations.</p><div className={styles.heroActions}><a className={styles.primaryLink} href="#components">Start experimenting ↓</a><Link className={styles.secondaryLink} href="/work/nucleus-design">Nucleus case study ↗</Link></div></div><aside className={styles.heroVisual} aria-label="Nucleus design system"><div className={styles.visualTop}><span>FOUNDATIONS / 01</span><span>DESIGN × ENGINEERING</span></div><div className={styles.visualMark}><Image src="/images/nucleus/lab-mark.svg" width={85} height={88} alt="Nucleus Design mark" /><strong>Nucleus Design</strong><span>Primitive → Semantic → Component</span></div><div className={styles.swatches} aria-hidden="true"><i style={{background:"#EF4824"}}/><i style={{background:"#B83B24"}}/><i style={{background:"#474D66"}}/><i style={{background:"#F2F4F5"}}/></div><div className={styles.visualTop}><span>LIVE TOKEN WORKSPACE</span><a href="https://nabillazachra.github.io/nucleus-design/" target="_blank" rel="noopener noreferrer">Open library ↗</a></div></aside>
         <nav aria-label="Lab sections" className={styles.index}>
           <a href="#components">01 / Components</a>
           <a href="#skills">02 / Systems map</a>
@@ -30,9 +30,9 @@ export default async function LabPage() {
       <section className={styles.section} id="components">
         <p className="mono-label">01 / Interface experiment</p>
         <h2>Make a component yours.</h2>
-        <p>Explore how a small set of design decisions changes a working control. This independent demo is not the official Nucleus component library.</p>
+        <p>Change the foundations once and see their effect across a family of components. The preview uses scoped Nucleus tokens, adapted for this portfolio.</p>
         <ComponentLab />
-        <Link className="text-link" href="/work/nucleus-design">Explore Nucleus ↗</Link>
+        <Link className="text-link" href="/work/nucleus-design">Explore the Nucleus case study ↗</Link>
       </section>
       <section className={styles.section} id="skills">
         <p className="mono-label">02 / Connected disciplines</p>
@@ -76,9 +76,9 @@ export default async function LabPage() {
         <p className="mono-label">06 / About this website</p>
         <h2>Built with intent.</h2>
         <div className={styles.list}>
-          <article><h3>Design</h3><p>Editorial typography, an asymmetric grid, warm ivory and signal orange. Clear hierarchy over visual noise.</p></article>
+          <article><h3>Design</h3><p>The main portfolio retains its editorial identity. The Lab uses scoped Nucleus semantic colors, type, radius, spacing, elevation and responsive layout foundations.</p></article>
           <article><h3>Engineering</h3><p>Next.js, React, TypeScript, plain CSS and a separate Sanity content studio.</p></article>
-          <article><h3>Release notes</h3><p>The Lab introduces a component experiment, a capability map, an archive, a recruiter brief, evidence search and keyboard-accessible navigation. Published case studies remain separate.</p></article>
+          <article><h3>Release notes</h3><p>The Lab now uses a Nucleus-based token workspace, with multiple live specimens, light and dark previews, and generated CSS. Published case studies remain separate.</p></article>
         </div>
         <Link className="text-link" href="/">Return to portfolio ←</Link>
       </section>

@@ -23,14 +23,20 @@ const fs = require("node:fs/promises");
           await page.screenshot({ path: output + "/" + (route === "/" ? "home" : "lab") + "-" + width + ".png", fullPage: true });
         }
       }
-      await page.getByRole("button", { name: "Try the interaction" }).click();
-      assert.equal(await page.getByText("Activated 1 time", { exact: true }).count(), 1);
-      await page.getByLabel("Color", { exact: true }).selectOption("#174c91");
-      assert.equal(await page.getByRole("button", { name: "Try the interaction" }).evaluate(el => getComputedStyle(el).backgroundColor), "rgb(23, 76, 145)");
-      await page.getByLabel("Elevation", { exact: true }).check();
-      assert.notEqual(await page.getByRole("button", { name: "Try the interaction" }).evaluate(el => getComputedStyle(el).boxShadow), "none");
-      await page.getByRole("button", { name: "Reset controls" }).click();
-      assert.equal(await page.getByText("Activated 0 times", { exact: true }).count(), 1);
+      await page.getByRole("button", { name: "Ocean", exact: true }).click();
+      assert.equal(await page.getByRole("button", { name: "Save changes" }).evaluate(el => getComputedStyle(el).backgroundColor), "rgb(35, 84, 184)");
+      await page.getByLabel(/Corner radius/).selectOption("24");
+      assert.equal(await page.getByRole("button", { name: "Save changes" }).evaluate(el => getComputedStyle(el).borderRadius), "24px");
+      await page.getByLabel(/Elevation/).selectOption("5");
+      assert.notEqual(await page.getByRole("button", { name: "Save changes" }).evaluate(el => getComputedStyle(el).boxShadow), "none");
+      await page.getByRole("button", { name: "Dark", exact: true }).click();
+      assert.equal(await page.locator("[data-preview-theme]").getAttribute("data-preview-theme"), "dark");
+      await page.getByRole("button", { name: "Save changes" }).click();
+      await page.getByRole("button", { name: "Forest", exact: true }).click();
+      await page.getByRole("button", { name: "Cancel", exact: true }).click();
+      assert.equal(await page.getByRole("button", { name: "Ocean", exact: true }).getAttribute("aria-pressed"), "true");
+      await page.getByRole("button", { name: /Reset tokens/ }).click();
+      assert.equal(await page.getByRole("button", { name: "Nucleus", exact: true }).getAttribute("aria-pressed"), "true");
       await page.getByRole("button", { name: /Research/ }).click();
       assert.equal(await page.getByRole("button", { name: /Research/ }).getAttribute("aria-pressed"), "true");
       await page.getByLabel("Find published portfolio evidence").fill("zzzz-no-match-zzzz");
