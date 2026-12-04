@@ -7,7 +7,7 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SANITY_STUDIO_PROJECT_ID: ci000001
       SANITY_STUDIO_DATASET: production
