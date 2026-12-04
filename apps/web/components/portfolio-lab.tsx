@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import styles from "@/app/lab/lab.module.css";
 
 const colors = [
@@ -51,7 +52,26 @@ export function SkillMap() {
       <div className={styles.nodes} aria-label="Select a discipline">
         {skills.map((skill, index) => <button type="button" key={skill.name} aria-pressed={active === index} onClick={() => setActive(index)}><span className="mono-label">0{index + 1}</span>{skill.name}</button>)}
       </div>
-      <div className={styles.detail} aria-live="polite"><p className="mono-label">Connected capability</p><h3>{selected.name}</h3><p>{selected.detail}</p><a className="text-link" href={selected.evidence}>View related work ↗</a></div>
+      <div className={styles.detail} aria-live="polite"><p className="mono-label">Connected capability</p><h3>{selected.name}</h3><p>{selected.detail}</p><Link className="text-link" href={selected.evidence}>View related work ↗</Link></div>
+    </div>
+  );
+}
+
+type Evidence = { title: string; summary: string; href: string; keywords: string };
+
+export function PortfolioSearch({ entries }: { entries: Evidence[] }) {
+  const [query, setQuery] = useState("");
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results = entries.filter(item => terms.every(term => (item.title + " " + item.summary + " " + item.keywords).toLowerCase().includes(term)));
+  return (
+    <div className={styles.search}>
+      <label htmlFor="portfolio-search">Find published portfolio evidence</label>
+      <input id="portfolio-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try research, systems, design…" />
+      <p role="status">{results.length} matching {results.length === 1 ? "entry" : "entries"}</p>
+      <div className={styles.list}>
+        {results.map(item => <article key={item.href}><h3>{item.title}</h3><p>{item.summary}</p><Link className="text-link" href={item.href}>View evidence ↗</Link></article>)}
+      </div>
+      {!results.length && <p>No matching published entry. Try a shorter keyword.</p>}
     </div>
   );
 }

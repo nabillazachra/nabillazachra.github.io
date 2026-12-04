@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import styles from "./command-palette.module.css";
 
 const destinations = [
@@ -8,7 +9,7 @@ const destinations = [
   ["Contact", "/#contact"], ["Nucleus Design", "/work/nucleus-design"],
   ["The Lab", "/lab"], ["Component playground", "/lab#components"],
   ["Skill map", "/lab#skills"], ["Design archive", "/lab#archive"],
-  ["Recruiter brief", "/lab#recruiter"], ["Colophon & release notes", "/lab#colophon"],
+  ["Recruiter brief", "/lab#recruiter"], ["Portfolio search", "/lab#evidence"], ["Colophon & release notes", "/lab#colophon"],
 ];
 
 export function CommandPalette() {
@@ -41,7 +42,7 @@ export function CommandPalette() {
         <header><h2 id="command-title">Quick navigation</h2><button type="button" onClick={() => dialog.current?.close()} aria-label="Close navigation">×</button></header>
         <label className={styles.label} htmlFor="command-search">Search destinations</label>
         <input id="command-search" ref={input} value={query} onChange={event => setQuery(event.target.value)} placeholder="Type to filter…" type="search" />
-        <ul>{filtered.map(([label, href]) => <li key={href}><a href={href} onClick={() => dialog.current?.close()}>{label}<span aria-hidden="true">↗</span></a></li>)}</ul>
+        <ul>{filtered.map(([label, href]) => <li key={href}><Link href={href} onClick={() => dialog.current?.close()}>{label}<span aria-hidden="true">↗</span></Link></li>)}</ul>
         {!filtered.length && <p role="status">No matching destinations.</p>}
         <p className={styles.hint}>Tab to navigate · Enter to open · Escape to close</p>
       </dialog>

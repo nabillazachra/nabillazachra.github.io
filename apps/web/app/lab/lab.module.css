@@ -36,3 +36,7 @@
   .stage { min-height:16rem; }
 }
 @media(prefers-reduced-motion:reduce) { .demo { transition:none; } }
+
+.search { display:grid; gap:1rem; min-width:0; }
+.search input { border:1px solid var(--ink); background:var(--paper); color:var(--ink); min-height:44px; padding:.75rem; font:inherit; width:100%; cursor:text; }
+@media print { .page .hero nav,.page #components,.page #skills,.page #archive,.page #evidence,.page #colophon { display:none; } }

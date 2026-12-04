@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ComponentLab, SkillMap } from "@/components/portfolio-lab";
+import { ComponentLab, PortfolioSearch, SkillMap } from "@/components/portfolio-lab";
 import { getHomeContent } from "@/lib/content/get-content";
 import styles from "./lab.module.css";
 
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default async function LabPage() {
   const { projects, experiences, playground, settings } = await getHomeContent();
+  const evidence = projects.map(item => ({ title: item.title, summary: item.shortSummary, href: `/work/${item.slug}`, keywords: [item.role, item.domain, ...item.discipline].join(" ") }));
   return (
     <main id="main-content" className={`shell ${styles.page}`}>
       <header className={styles.hero}>
@@ -22,7 +23,8 @@ export default async function LabPage() {
           <a href="#skills">02 / Systems map</a>
           <a href="#archive">03 / Archive</a>
           <a href="#recruiter">04 / Recruiter brief</a>
-          <a href="#colophon">05 / Colophon</a>
+          <a href="#evidence">05 / Portfolio search</a>
+          <a href="#colophon">06 / Colophon</a>
         </nav>
       </header>
       <section className={styles.section} id="components">
@@ -64,13 +66,19 @@ export default async function LabPage() {
         <ul className={styles.links}>{projects.filter(item => item.featured).map(item => <li key={item.slug}><Link href={`/work/${item.slug}`}>{item.title} ↗</Link></li>)}</ul>
         {settings.email && <a className="text-link" href={`mailto:${settings.email}`}>Contact by email ↗</a>}
       </section>
+      <section className={styles.section} id="evidence">
+        <p className="mono-label">05 / Find the evidence</p>
+        <h2>Explore the portfolio.</h2>
+        <p>Search published case descriptions and disciplines. This is a local keyword search, not a generative AI assistant.</p>
+        <PortfolioSearch entries={evidence} />
+      </section>
       <section className={styles.section} id="colophon">
-        <p className="mono-label">05 / About this website</p>
+        <p className="mono-label">06 / About this website</p>
         <h2>Built with intent.</h2>
         <div className={styles.list}>
           <article><h3>Design</h3><p>Editorial typography, an asymmetric grid, warm ivory and signal orange. Clear hierarchy over visual noise.</p></article>
           <article><h3>Engineering</h3><p>Next.js, React, TypeScript, plain CSS and a separate Sanity content studio.</p></article>
-          <article><h3>Release notes</h3><p>The Lab introduces a component experiment, a capability map, an archive, a recruiter brief and keyboard-accessible navigation. Published case studies remain separate.</p></article>
+          <article><h3>Release notes</h3><p>The Lab introduces a component experiment, a capability map, an archive, a recruiter brief, evidence search and keyboard-accessible navigation. Published case studies remain separate.</p></article>
         </div>
         <Link className="text-link" href="/">Return to portfolio ←</Link>
       </section>
