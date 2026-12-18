@@ -1,0 +1,47 @@
+/* Shared editorial motion primitives: transform/opacity first; no animation dependency. */
+:root {
+  --motion-fast: 160ms;
+  --motion-standard: 260ms;
+  --motion-spring: cubic-bezier(.2,.82,.2,1.12);
+  --motion-out: cubic-bezier(.22,1,.36,1);
+}
+.motion-magnet { display:inline-block; transform:translate(var(--magnet-x,0px),var(--magnet-y,0px)); transition:transform var(--motion-fast) var(--motion-out); }
+.motion-glide { position:relative; isolation:isolate; }
+.motion-glide::before {
+  content:""; position:absolute; z-index:0; pointer-events:none; opacity:0;
+  left:0; top:0; width:var(--glide-w,0px); height:var(--glide-h,0px);
+  transform:translate(var(--glide-x,0px),var(--glide-y,0px));
+  background:var(--glide-fill,transparent); border:1px solid var(--glide-border,transparent);
+  border-radius:var(--glide-radius,4px);
+  transition:transform var(--motion-standard) var(--motion-spring),width var(--motion-standard) var(--motion-out),height var(--motion-standard) var(--motion-out);
+}
+.motion-glide[data-glide-ready]::before { opacity:1; }
+.motion-glide > button { position:relative; z-index:1; }
+.motion-glide[data-glide-ready] > button[aria-pressed=true] { background:transparent; border-color:transparent; }
+.motion-origin-dialog[open] {
+  transform-origin:var(--dialog-origin-x,50%) var(--dialog-origin-y,50%);
+  animation:motion-dialog-enter 280ms var(--motion-out) both;
+}
+.motion-origin-dialog[open]::backdrop { animation:motion-backdrop 200ms ease-out both; }
+@keyframes motion-dialog-enter { from { opacity:0; transform:translate(var(--dialog-enter-x,0px),var(--dialog-enter-y,0px)) scale(.94); } to { opacity:1; transform:none; } }
+@keyframes motion-backdrop { from { opacity:0; } to { opacity:1; } }
+@keyframes motion-mask { from { clip-path:inset(0 0 100% 0); opacity:.65; transform:translateY(8px); } to { clip-path:inset(0); opacity:1; transform:none; } }
+@keyframes motion-content { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+@keyframes motion-confirm { 0%,100% { transform:scale(1); } 45% { transform:scale(1.16); } }
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .project-row:hover .motion-artwork .project-artwork {
+    transform:translateY(-5px) rotateX(var(--velocity-x,0deg)) rotateY(var(--velocity-y,0deg));
+    transition:transform 280ms var(--motion-out),box-shadow 400ms var(--motion-out);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero h1.reveal { animation:motion-mask 580ms var(--motion-out) backwards; animation-delay:0ms; }
+  .hero h1.reveal em { animation:none; }
+  .motion-content-enter { animation:motion-content 220ms var(--motion-out) both; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .motion-magnet,.project-row:hover .motion-artwork .project-artwork { transform:none; }
+  .motion-origin-dialog[open],.motion-origin-dialog[open]::backdrop,.motion-content-enter { animation:none; }
+}
+.site-header nav > a{min-height:44px;display:inline-flex;align-items:center}

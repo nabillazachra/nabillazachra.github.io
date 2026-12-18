@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { Project } from "@/lib/content/types";
+import { VelocityArtworkLink } from "./craft-motion";
 import { ProjectArtwork } from "./project-artwork";
 
 export function ProjectList({ projects }: { projects: Project[] }) {
@@ -32,19 +33,14 @@ export function ProjectList({ projects }: { projects: Project[] }) {
               Read the case <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <Link
-            className="project-artwork-link"
-            href={`/work/${project.slug}`}
-            tabIndex={-1}
-            aria-hidden="true"
-          >
+          <VelocityArtworkLink href={`/work/${project.slug}`}>
             <ProjectArtwork
               image={project.heroImage}
               index={index}
               project={project}
               priority={index === 0}
             />
-          </Link>
+          </VelocityArtworkLink>
         </article>
       ))}
     </div>

@@ -248,3 +248,13 @@
 .trackone-case .to-dialog-body img{width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain}
 .trackone-case .to-dialog-body{padding:12px}
 @media(max-width:740px){.trackone-case .to-stage-full{padding:0;min-height:0}.trackone-case .to-journey-preview img,.trackone-case .to-decision-image img,.trackone-case .to-decision-side .to-decision-image img{height:auto;max-height:none;min-height:0}.trackone-case .to-tile-img{aspect-ratio:4/3;padding:4px}}
+
+/* Moving selection indicators and origin-aware inspection keep context intact. */
+.to-steps{--glide-fill:#bd371d;--glide-border:#bd371d;--glide-radius:0px}
+.to-gallery-controls{--glide-fill:var(--ink);--glide-border:var(--ink);--glide-radius:3px}
+.to-steps[data-glide-ready] .to-step[aria-pressed=true],.to-gallery-controls[data-glide-ready] .to-filter[aria-pressed=true]{background:transparent;border-color:transparent}
+.to-step,.to-filter{transition:color var(--motion-fast),background var(--motion-fast)}
+.to-filter,.to-more button,.to-dialog-head button{min-height:44px}
+.to-tile:active{scale:.99}
+.to-reveal{animation:motion-mask 280ms var(--motion-out) both}
+@media(prefers-reduced-motion:reduce){.to-tile:active{scale:1}.to-reveal{animation:none}}
