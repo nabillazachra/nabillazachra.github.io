@@ -118,6 +118,23 @@ const fs = require("node:fs/promises");
     await screen.waitFor({state:"hidden"});
     await motion.close();
 
+    console.log("Testing touch targets and mobile confirmation");
+    const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
+    touch.on("pageerror", error => errors.push(error.message));
+    await touch.goto(base + "/lab/", {waitUntil:"networkidle"});
+    await touch.getByRole("switch").tap();
+    assert.equal(await touch.getByRole("switch").isChecked(), false);
+    await touch.getByRole("button", {name:"Dark", exact:true}).tap();
+    await touch.getByRole("button", {name:/Reset tokens/}).tap();
+    await touch.getByRole("button", {name:/Confirm reset/}).tap();
+    assert.equal(await touch.getByRole("switch").isChecked(), true);
+    assert.equal(await touch.getByRole("button", {name:"Light", exact:true}).getAttribute("aria-pressed"), "true");
+    await touch.getByRole("button", {name:"Open quick navigation"}).tap();
+    await touch.getByRole("dialog",{name:"Quick navigation"}).waitFor();
+    await touch.getByRole("button", {name:"Close navigation"}).tap();
+    await touch.getByRole("dialog",{name:"Quick navigation"}).waitFor({state:"hidden"});
+    await touch.close();
+
     const page = await browser.newPage();
     await page.goto(base + "/");
     const routes = await page.locator('a[href^="/work/"]').evaluateAll(nodes => Array.from(new Set(nodes.map(node => node.getAttribute("href")))));
