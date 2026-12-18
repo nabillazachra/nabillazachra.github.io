@@ -10,3 +10,12 @@
 .dialog li a { display:flex; justify-content:space-between; align-items:center; min-height:44px; border-bottom:1px solid var(--line); padding:.5rem; }
 .dialog li a:hover,.dialog li a:focus-visible { background:var(--ivory); text-decoration:underline; }
 .dialog :focus-visible,.trigger:focus-visible { outline:2px solid var(--signal-dark); outline-offset:3px; }
+
+.trigger{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:4px 7px;border-radius:4px;transition:background var(--motion-fast),border-color var(--motion-fast)}
+.trigger>span:first-child{font-size:1.35rem;line-height:1}
+.trigger:hover{background:var(--ivory);border-color:var(--ink)}
+.dialog{border-radius:10px;box-shadow:0 20px 75px rgb(18 18 17 / 18%);margin:auto}
+.dialog input{border-radius:4px;transition:box-shadow var(--motion-fast),border-color var(--motion-fast)}
+.dialog input:focus{border-color:var(--signal-dark);box-shadow:0 0 0 3px rgb(217 79 0 / 12%)}
+.dialog li a{transition:background var(--motion-fast)}
+@media(max-width:420px){.shortcut{display:none}}

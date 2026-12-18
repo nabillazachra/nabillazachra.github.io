@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { MagneticLink } from "@/components/craft-motion";
 import { BrandMark } from "@/components/brand-mark";
 import { ExternalLink } from "@/components/external-link";
 import { ProjectArtwork } from "@/components/project-artwork";
@@ -66,7 +67,7 @@ export default async function HomePage() {
         </p>
         <div className="hero-foot reveal reveal-delay-2">
           <p>Based in {settings.location || "Indonesia"}</p>
-          <a href="#work">View selected work ↓</a>
+          <MagneticLink href="#work">View selected work ↓</MagneticLink>
           <p className="hero-coordinate">Business / Systems / Experience</p>
         </div>
       </section>
